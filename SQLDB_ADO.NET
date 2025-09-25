@@ -1,0 +1,158 @@
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace WebApplication26
+{
+    public partial class Emp : System.Web.UI.Page
+    {
+
+        SqlConnection con = null;
+        SqlCommand cmd = null;
+        SqlDataReader dr = null;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void Btn_Save_Click(object sender, EventArgs e)
+        {
+
+            try
+            {
+                con = new SqlConnection("Data Source=DESKTOP-Q75H7OK\\MSSQLSERVER01;Initial Catalog=collegedb;Integrated Security=True;");
+                con.Open();
+
+                string qur = "INSERT INTO empinfo(eid,firstname,lastname,age,city,state,country) VALUES(@id,@fn,@ln,@ag,@ct,@st,@cnt)";
+                cmd = new SqlCommand(qur,con);
+
+                cmd.Parameters.AddWithValue("@id", Txt_ID.Text);
+                cmd.Parameters.AddWithValue("@fn", Txt_FirstName.Text);
+                cmd.Parameters.AddWithValue("@ln", Txt_LastName.Text);
+                cmd.Parameters.AddWithValue("@ag", Txt_Age.Text);
+                cmd.Parameters.AddWithValue("@ct", Txt_City.Text);
+                cmd.Parameters.AddWithValue("@st", Txt_State.Text);
+                cmd.Parameters.AddWithValue("@cnt", Txt_Country.Text);
+                int i = cmd.ExecuteNonQuery();
+
+                if (i > 0)
+                    Lbl_Res.Text = "Data Saved Successfully";
+            }
+            catch(Exception ex)
+            {
+                Lbl_Res.Text = ex.Message;
+            }
+            finally
+            {
+                con.Close();
+            }
+
+
+        }
+
+        protected void Btn_Update_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                con = new SqlConnection("Data Source=DESKTOP-Q75H7OK\\MSSQLSERVER01;Initial Catalog=collegedb;Integrated Security=True;");
+                con.Open();
+
+                string qur = "UPDATE empinfo SET firstname=@fn,lastname=@ln,age=@ag,city=@ct,state=@st,country=@cnt WHERE eid=@id";
+                cmd = new SqlCommand(qur, con);
+
+                cmd.Parameters.AddWithValue("@id", Txt_ID.Text);
+                cmd.Parameters.AddWithValue("@fn", Txt_FirstName.Text);
+                cmd.Parameters.AddWithValue("@ln", Txt_LastName.Text);
+                cmd.Parameters.AddWithValue("@ag", Txt_Age.Text);
+                cmd.Parameters.AddWithValue("@ct", Txt_City.Text);
+                cmd.Parameters.AddWithValue("@st", Txt_State.Text);
+                cmd.Parameters.AddWithValue("@cnt", Txt_Country.Text);
+                int i = cmd.ExecuteNonQuery();
+
+                if (i > 0)
+                    Lbl_Res.Text = "Data Updated Successfully";
+                else
+                    Lbl_Res.Text = "Data Not Updated.....";
+
+            }
+            catch (Exception ex)
+            {
+                Lbl_Res.Text = ex.Message;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        protected void Btn_Del_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                con = new SqlConnection("Data Source=DESKTOP-Q75H7OK\\MSSQLSERVER01;Initial Catalog=collegedb;Integrated Security=True;");
+                con.Open();
+
+                string qur = "DELETE FROM empinfo WHERE eid=@id";
+                cmd = new SqlCommand(qur, con);
+
+                cmd.Parameters.AddWithValue("@id", Txt_ID.Text);
+              
+                int i = cmd.ExecuteNonQuery();
+
+                if (i > 0)
+                    Lbl_Res.Text = "Data Deleted Successfully";
+                else
+                    Lbl_Res.Text = "Data Not Deleted.....";
+
+            }
+            catch (Exception ex)
+            {
+                Lbl_Res.Text = ex.Message;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        protected void Btn_Show_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                con = new SqlConnection("Data Source=DESKTOP-Q75H7OK\\MSSQLSERVER01;Initial Catalog=collegedb;Integrated Security=True;");
+                con.Open();
+
+                string qur = "SELECT * FROM empinfo";
+                cmd = new SqlCommand(qur, con);
+                dr = cmd.ExecuteReader();
+                
+                if(dr.HasRows)
+                {
+                    GridView1.DataSource = dr;
+                    GridView1.DataBind();
+                }
+
+             
+
+            }
+            catch (Exception ex)
+            {
+                Lbl_Res.Text = ex.Message;
+            }
+            finally
+            {
+                dr.Close();
+                con.Close();
+            }
+        }
+    }
+}
+SQLDB_ADO.NET_Part1.txt
+Displaying SQLDB_ADO.NET_Part1.txt.
